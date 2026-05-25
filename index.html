@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mariama | Sourcé à la source.</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      type="module"
+      src="https://unpkg.com/@splinetool/viewer@1.12.95/build/spline-viewer.js"
+    ></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="nav-menu nav-left">
+          <a href="#" class="nav-link">Origine</a>
+          <a href="#" class="nav-link">Nos Produits</a>
+          <a href="#" class="nav-link mobile-only">Contact</a>
+          <a href="#" class="nav-link mobile-only">À propos</a>
+        </nav>
+
+        <a href="#" class="brand-logo">MARIAMA</a>
+
+        <nav class="nav-menu nav-right">
+          <a href="#" class="nav-link">Contact</a>
+          <a href="#" class="nav-link">À propos</a>
+        </nav>
+
+        <button class="burger-menu" id="burgerBtn" aria-label="Ouvrir le menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-tagline">SÉNÉGAL</span>
+          <h1 class="hero-title">Sourcé à la source.</h1>
+          <p class="hero-text">
+            Plongez au cœur de l'épicerie fine et des soins naturels de
+            Casamance. Chaque produit Mariama est le fleuron d'un écosystème
+            unique et préservé, façonné par l'art de la transmission familiale
+            et une intégrité naturelle absolue. Une invitation au voyage vers un
+            sud sauvage, généreux et d'une pureté incontestable.
+          </p>
+          <a href="#" class="btn-discover">Découvrez nos produits</a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="bg-lines"></div>
+
+          <div class="spline-wrapper">
+            <spline-viewer
+              url="https://prod.spline.design/OpJeH8ekZSiaPDsg/scene.splinecode"
+            ></spline-viewer>
+
+            <div class="spline-bottom-fade"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section id="origine" class="origine-section">
+      <div class="origine-container">
+        <div class="story-block">
+          <span class="section-tagline reveal">L'HISTOIRE</span>
+          <h2 class="section-title reveal delay-1">
+            Un souvenir d’enfance en Casamance
+          </h2>
+
+          <div class="story-layout">
+            <div class="story-image-wrapper reveal delay-2">
+              <img
+                src="/img/téléchargement (14).jpg"
+                alt="Fatou, fondatrice de la marque Mariama"
+                class="story-img"
+              />
+              <span class="img-caption">Fatou, fondatrice</span>
+            </div>
+
+            <div class="story-text-wrapper reveal delay-3">
+              <p class="story-text">
+                La marque Mariama est née d'un souvenir d’enfance : celui de la
+                Casamance, une terre généreuse où la nature offre tout ce dont
+                on a besoin pour être bien. C’est là-bas que Fatou, la
+                fondatrice, a appris à lire la nature aux côtés de sa
+                grand-mère, Mariama.
+                <br /><br />
+                Mariama ne se contentait pas de cuisiner ou de soigner ; elle
+                transmettait un savoir. Une cuillère de miel pour apaiser les
+                mœurs, un zeste de citron pour purifier l’esprit, et cette huile
+                de palme dorée qui fait la fierté de nos régions.
+              </p>
+              <p class="story-text">
+                Aujourd’hui, Fatou redonne vie à ces gestes. Chaque produit
+                Mariama est un morceau de cette Casamance natale, un hommage à
+                une femme forte et une promesse de retrouver le goût du vrai.
+                <br /><br />
+                Plus qu'une simple région, la Casamance est le berceau des
+                secrets que Fatou souhaite aujourd'hui partager, transformant un
+                héritage local en une promesse de qualité internationale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="values-block">
+          <h3 class="values-title reveal">Nos piliers fondateurs</h3>
+
+          <div class="values-grid">
+            <div class="value-card reveal delay-1">
+              <div class="card-number">01</div>
+              <h4>Fierté du Terroir</h4>
+              <p>
+                Nous valorisons exclusivement les riches de la Casamance,
+                garantissant des produits issus d'un écosystème unique et
+                préservé.
+              </p>
+            </div>
+
+            <div class="value-card reveal delay-2">
+              <div class="card-number">02</div>
+              <h4>Transmission Familiale</h4>
+              <p>
+                L'histoire de Mariama et Fatou est au cœur de chaque produit,
+                assurant un lien émotionnel, sincère et authentique avec vous.
+              </p>
+            </div>
+
+            <div class="value-card reveal delay-3">
+              <div class="card-number">03</div>
+              <h4>Intégrité Naturelle</h4>
+              <p>
+                Respecter les cycles de la nature casamançaise pour offrir des
+                ingrédients d'une pureté absolue, sans transformation chimique.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="marquee-container reveal">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span
+            >Mariama se positionne comme le fleuron de l'épicerie fine et des
+            soins naturels de Casamance. Nous ne sommes pas juste "naturels",
+            nous sommes "sourcés à la source".</span
+          >
+          <span class="marquee-divider">/</span>
+          <span
+            >Mariama se positionne comme le fleuron de l'épicerie fine et des
+            soins naturels de Casamance. Nous ne sommes pas juste "naturels",
+            nous sommes "sourcés à la source".</span
+          >
+          <span class="marquee-divider">/</span>
+          <span
+            >Mariama se positionne comme le fleuron de l'épicerie fine et des
+            soins naturels de Casamance. Nous ne sommes pas juste "naturels",
+            nous sommes "sourcés à la source".</span
+          >
+          <span class="marquee-divider">/</span>
+        </div>
+      </div>
+    </div>
+    <section id="produits" class="products-section">
+      <div class="products-container">
+        <div class="products-header reveal">
+          <span class="products-category-tag">[ Nos Produits ]</span>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card reveal delay-1">
+            <div class="product-image-container">
+              <img
+                src="/img/Social Media Pinning Strategies.jpg"
+                alt="Miel de Casamance - Mariama"
+                class="product-image"
+              />
+              <div class="product-overlay">
+                <span class="enter-text">Enter</span>
+              </div>
+            </div>
+            <h3 class="product-title">Miel Sauvage Brut</h3>
+            <span class="product-tag">ÉPICERIE FINE DE CASAMANCE</span>
+          </div>
+
+          <div class="product-card reveal delay-2">
+            <div class="product-image-container">
+              <img
+                src="/img/BM NATIVE PICKS MOCKUP.jpg"
+                alt="Huile de Palme Dorée - Mariama"
+                class="product-image"
+              />
+              <div class="product-overlay">
+                <span class="enter-text">Enter</span>
+              </div>
+            </div>
+            <h3 class="product-title">Huile de Palme Dorée</h3>
+            <span class="product-tag">HÉRITAGE & TERROIR</span>
+          </div>
+
+          <div class="product-card reveal delay-3">
+            <div class="product-image-container">
+              <img
+                src="/img/Midjourney_  Turmeric-based product in amber glass bottle, natural ingredients highlighted_.jpg"
+                alt="Soin Naturel Pureté - Mariama"
+                class="product-image"
+              />
+              <div class="product-overlay">
+                <span class="enter-text">Enter</span>
+              </div>
+            </div>
+            <h3 class="product-title">Baume de Soin Pur</h3>
+            <span class="product-tag">SOINS NATURELS CASAMANÇAIS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-propos" class="about-section">
+      <div class="about-container">
+        <div class="about-header reveal">
+          <span class="about-tagline">[ À Propos ]</span>
+          <h2 class="about-main-title">Bâtir un nouvel art de vivre</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal delay-1">
+            <span class="card-label">Notre Cible</span>
+            <p class="card-texthighlight">
+              Consommateurs conscients et bâtisseurs d'un nouvel art de vivre
+              qui refusent de sacrifier leur santé au profit de l'industrie de
+              masse.
+            </p>
+            <p class="card-subtext">
+              Ils manquent aujourd'hui d'un pont authentique pour transformer
+              leur quête de bien-être en un héritage de vitalité durable.
+            </p>
+          </div>
+
+          <div class="about-card reveal delay-2">
+            <span class="card-label text-alert">Le Problème</span>
+            <p class="card-texthighlight">
+              Une génération exigeante qui s'épuise dans la consommation de
+              produits transformés sans âme.
+            </p>
+            <p class="card-subtext">
+              Limitée par le manque de traçabilité réelle et piégée par
+              l'illusion des solutions miracles chimiques qui consument
+              progressivement leur capital santé.
+            </p>
+          </div>
+        </div>
+
+        <div class="opportunity-block reveal">
+          <div class="opportunity-content">
+            <span class="card-label text-success">L'Opportunité</span>
+            <h3 class="opportunity-title">
+              Le retour aux sources brise les frontières de l'alimentation
+              moderne.
+            </h3>
+            <p class="opportunity-text">
+              Le terroir n'est plus un souvenir lointain, c'est l'outil
+              d'émancipation ultime pour devenir acteur de sa propre forme et
+              générer une énergie naturelle depuis son foyer, avec pour seules
+              armes une exigence de pureté et un respect des cycles de la terre.
+            </p>
+          </div>
+        </div>
+
+        <div class="manifesto-block reveal">
+          <div class="manifesto-line"></div>
+          <p class="manifesto-statement">
+            <strong>MARIAMA</strong> est l'architecte de votre dignité
+            alimentaire : nous fusionnons l'Art de la Transmission et la
+            Responsabilité Totale pour transformer l'audace brute de la nature
+            casamançaise en une force de vie pure, saine et incontestable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="footer-logo">MARIAMA</a>
+            <p class="footer-tagline">Sourcé à la source.</p>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-column">
+              <h4>Navigation</h4>
+              <a href="#origine">Origine</a>
+              <a href="#produits">Nos Produits</a>
+              <a href="#a-propos">À propos</a>
+            </div>
+            <div class="footer-column">
+              <h4>Informations</h4>
+              <a href="#">Mentions Légales</a>
+              <a href="#">CGV</a>
+              <a href="#">Expéditions</a>
+            </div>
+            <div class="footer-column">
+              <h4>Contact</h4>
+              <a href="mailto:contact@mariama.com">contact@mariama.com</a>
+              <p class="footer-address">Casamance, Sénégal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <p class="copyright">&copy; 2026 MARIAMA. Tous droits réservés.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

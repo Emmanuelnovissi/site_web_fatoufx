@@ -1,0 +1,1392 @@
+/* ----------------------------------------------------
+   1. CONFIGURATION DES COULEURS ET POLICES
+------------------------------------------------------- */
+:root {
+  --color-bg: #f9f6f0;
+  --color-green: #679766;
+  --color-text-dark: #2a2a2a;
+  --color-text-muted: #4a4a4a;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------
+   2. LE HEADER
+------------------------------------------------------- */
+.main-header {
+  width: 100%;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background-color: var(--color-bg);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 25px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex: 1;
+}
+
+.nav-right {
+  justify-content: flex-end;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text-dark);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  opacity: 0.7;
+}
+
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* ----------------------------------------------------
+   3. STRUCTURE DE LA SECTION HERO
+------------------------------------------------------- */
+.hero-section {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+  display: grid;
+  /* MODIFICATION ICI : Équilibrez à 1fr 1fr (50%/50%) ou passez à 0.9fr 1.1fr pour élargir la fleur */
+  grid-template-columns: 1fr 1fr;
+  gap: 40px; /* Réduire un peu l'espace entre le texte et la fleur si besoin */
+  align-items: center;
+  width: 100%;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-tagline {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: #8a8a8a;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 3.8rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-green);
+  margin-bottom: 25px;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: 35px;
+  max-width: 520px;
+}
+
+.btn-discover {
+  display: inline-block;
+  background-color: var(--color-green);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease;
+}
+
+.btn-discover:hover {
+  background-color: #557d54;
+  transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------
+   4. LES LIGNES DE STYLE EN ARRIÈRE-PLAN (Style Photo)
+------------------------------------------------------- */
+.hero-visual {
+  height: 750px;
+  width: 100%;
+  position: relative;
+  border-left: 1px solid rgba(0, 0, 0, 0.05); /* Ligne principale gauche */
+  padding-left: 40px;
+}
+
+/* Génère les fines lignes verticales en arrière-plan */
+.bg-lines {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 0;
+  height: 100%;
+  /* Utilise un dégradé répétitif pour créer l'effet de lignes texturées de la photo */
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 12px,
+    rgba(0, 0, 0, 0.02) 12px,
+    rgba(0, 0, 0, 0.02) 13px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------
+   5. COMPOSANT SPLINE ET MASQUAGE LOGO
+------------------------------------------------------- */
+.spline-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2; /* Reste au-dessus des lignes */
+}
+
+spline-viewer {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Blocage et nettoyage complet du logo Spline */
+spline-viewer::part(logo),
+#logo,
+.spline-watermark,
+[id*="logo"],
+[class*="watermark"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Fondu de finition au sol pour fusionner le pot */
+.spline-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to top, var(--color-bg) 15%, transparent 100%);
+  pointer-events: none;
+}
+
+/* --- ANIMATION DE SCROLL PAR INTERSECTION --- */
+
+/* État initial caché (appliqué via HTML) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change:
+    opacity, transform; /* Optimisation des performances navigateur */
+}
+
+/* État final visible (déclenché par le JS) */
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gestion des délais pour un effet d'apparition en cascade (Optionnel) */
+.delay-1 {
+  transition-delay: 0.1s;
+}
+.delay-2 {
+  transition-delay: 0.2s;
+}
+.delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* ====================================================
+   SECTION ORIGINE & HISTOIRE (VERSION FINALE)
+======================================================= */
+.origine-section {
+  width: 100%;
+  padding: 60px 0; /* Un peu plus d'espace pour laisser respirer l'histoire */
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.origine-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* --- Bloc Histoire --- */
+.story-block {
+  margin-bottom: 120px;
+}
+
+.section-tagline {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: #8a8a8a;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: 55px;
+  max-width: 700px;
+  line-height: 1.2;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+/* Photo de la fondatrice */
+.story-image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.story-img {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.img-caption {
+  display: block;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  margin-top: 12px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.story-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+/* --- Bloc Valeurs (Avec modifications demandées) --- */
+.values-block {
+  margin-bottom: 40px;
+}
+
+.values-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  margin-bottom: 60px;
+  color: var(--color-text-dark);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.value-card {
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 50px 40px;
+  border-radius: 8px;
+  /* Transition plus longue et souple pour accompagner les allers-retours au scroll */
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-8px);
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+}
+
+/* LE PARAMÈTRE MODIFIÉ : Numéros massifs style éditorial */
+.card-number {
+  font-family: var(--font-serif);
+  font-size: 4.5rem; /* Augmenté massivement */
+  line-height: 0.9; /* Resserre l'espace avec le titre */
+  color: var(--color-green);
+  margin-bottom: 30px;
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: -1px;
+}
+
+.value-card h4 {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: 15px;
+}
+
+.value-card p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* --- Bloc Vision --- */
+/* ====================================================
+   RESPONSIVE DESIGN (MOBILE & TABLETTE)
+======================================================= */
+@media (max-width: 1024px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .story-img {
+    height: 420px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  .card-number {
+    font-size: 3.8rem; /* Un poil plus petit sur mobile pour ne pas déborder */
+  }
+
+  .vision-quote {
+    font-size: 1.4rem;
+  }
+
+  .origine-section {
+    padding: 90px 0;
+  }
+}
+
+/* ====================================================
+   SECTION NOS PRODUITS (STYLE STUDIO / LUXE)
+======================================================= */
+.products-section {
+  width: 100%;
+  padding: 50px 0 100px 0;
+  background-color: var(--color-bg);
+}
+
+.products-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* En-tête de la section */
+.products-header {
+  margin-bottom: 60px;
+}
+
+.products-category-tag {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: 0.5px;
+}
+
+/* Grille des produits */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* La carte Produit */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* Conteneur de l'image (indispensable pour masquer le zoom) */
+.product-image-container {
+  position: relative;
+  width: 100%;
+  height: 480px; /* Hauteur ajustée pour un ratio parfait */
+  background-color: #eae7e1; /* Fond très légèrement grisé pour détacher le produit */
+  border-radius: 24px; /* Coins très arrondis comme sur la maquette */
+  overflow: hidden; /* Coupe l'image quand elle zoome */
+  margin-bottom: 25px;
+}
+
+/* L'image par défaut */
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Overlay noir transparent */
+.product-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Voile noir transparent */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0; /* Caché par défaut */
+  transition: opacity 0.5s ease;
+}
+
+/* Texte "Enter" au centre */
+.enter-text {
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 12px 30px;
+  border-radius: 30px;
+  transform: scale(0.9);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- EFFETS HOVER (SURVOL DE LA CARTE) --- */
+
+/* 1. Zoom sur l'image */
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* 2. Apparition de l'overlay */
+.product-card:hover .product-overlay {
+  opacity: 1;
+}
+
+/* 3. Léger effet de rebond sur le texte Enter */
+.product-card:hover .enter-text {
+  transform: scale(1);
+}
+
+/* Titres et labels sous les images */
+.product-title {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin-bottom: 10px;
+}
+
+.product-tag {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: 1px;
+  display: inline-block;
+  border: 1px solid var(--color-text-dark);
+  padding: 6px 14px;
+  border-radius: 20px;
+  width: fit-content; /* S'adapte à la taille du texte */
+  opacity: 0.8;
+}
+
+/* ====================================================
+   RESPONSIVE DESIGN
+======================================================= */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: 1fr; /* Une seule colonne sur mobile/tablette */
+    gap: 50px;
+  }
+
+  .product-image-container {
+    height: 400px;
+  }
+
+  .products-section {
+    padding: 60px 0 80px 0;
+  }
+}
+
+/* ====================================================
+   EFFET DE TEXTE DÉFILANT INFINI (MARQUEE)
+======================================================= */
+.marquee-container {
+  width: 100%;
+  overflow: hidden; /* Masque tout ce qui dépasse des bords de l'écran */
+  background-color: var(--color-bg);
+  padding: 20px 0; /* Espace vertical pour laisser respirer le texte géant */
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  user-select: none; /* Évite de sélectionner le texte par erreur en scrollant */
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Espace entre les phrases */
+  padding-right: 40px;
+  white-space: nowrap; /* Force le texte à rester sur une seule ligne */
+  /* Lance l'animation : 45 secondes pour faire un tour complet (Ajuste pour accélérer/ralentir) */
+  animation: marqueeScroll 45s linear infinite;
+}
+
+/* Le style du texte géant */
+.marquee-content span {
+  font-family: var(--font-sans);
+  font-size: 5rem; /* Taille massive comme sur ta capture d'écran */
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: -2px; /* Resserre un peu les lettres style premium */
+}
+
+/* Le séparateur oblique (slashes) entre les phrases */
+.marquee-content .marquee-divider {
+  font-family: var(--font-serif);
+  color: rgba(0, 0, 0, 0.15); /* Couleur très douce pour le slash */
+  font-weight: 300;
+  padding: 0 20px;
+}
+
+/* Arrête ou ralentit l'animation si l'utilisateur la survole avec sa souris (Optionnel, très pro) */
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* L'ANIMATION CSS DIRECTE */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    /* Se déplace exactement de la moitié pour créer l'illusion d'une boucle infinie */
+    transform: translate3d(-33.33%, 0, 0);
+  }
+}
+
+/* Responsive pour les écrans de tablettes et mobiles */
+@media (max-width: 1024px) {
+  .marquee-container {
+    padding: 40px 0;
+  }
+  .marquee-content span {
+    font-size: 2.8rem; /* On réduit la taille pour que ça reste lisible sur mobile */
+    letter-spacing: -1px;
+  }
+}
+
+/* ====================================================
+   SECTION À PROPOS (STYLE ÉDITORIAL / MANIFESTE)
+======================================================= */
+.about-section {
+  width: 100%;
+  padding: 100px 0 140px 0;
+  background-color: var(--color-bg);
+}
+
+.about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* En-tête */
+.about-header {
+  margin-bottom: 70px;
+}
+
+.about-tagline {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  display: block;
+  margin-bottom: 15px;
+}
+
+.about-main-title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--color-green);
+  line-height: 1.2;
+}
+
+/* Grille Cible & Problème */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 90px;
+}
+
+.about-card {
+  background-color: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 45px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8a8a8a;
+  font-weight: 600;
+}
+
+/* Couleur de nuance discrète pour le problème et l'opportunité */
+.text-alert {
+  color: #a96b5b;
+}
+.text-success {
+  color: var(--color-green);
+}
+
+.card-texthighlight {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--color-text-dark);
+  font-weight: 400;
+}
+
+.card-subtext {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Bloc l'Opportunité */
+.opportunity-block {
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 60px;
+  border-radius: 16px;
+  margin-bottom: 100px;
+}
+
+.opportunity-content {
+  max-width: 900px;
+}
+
+.opportunity-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  margin: 20px 0;
+  line-height: 1.3;
+}
+
+.opportunity-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+/* Bloc Manifeste Final */
+.manifesto-block {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.manifesto-line {
+  width: 60px;
+  height: 1px;
+  background-color: var(--color-text-dark);
+  margin: 0 auto 40px auto;
+  opacity: 0.2;
+}
+
+.manifesto-statement {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  font-weight: 400;
+}
+
+.manifesto-statement strong {
+  color: var(--color-green);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* ====================================================
+   RESPONSIVE
+======================================================= */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-main-title {
+    font-size: 2.4rem;
+  }
+
+  .opportunity-block {
+    padding: 40px 30px;
+  }
+
+  .opportunity-title {
+    font-size: 1.8rem;
+  }
+
+  .manifesto-statement {
+    font-size: 1.4rem;
+  }
+
+  .about-section {
+    padding: 70px 0 90px 0;
+  }
+}
+
+/* ====================================================
+   FOOTER (ARRIÈRE-PLAN DISTINCT / VERT FORÊT SOMBRE)
+======================================================= */
+.main-footer {
+  width: 100%;
+  /* Teinte contrastée premium : Fond forêt profond pour fermer la page */
+  background-color: #1c271b;
+  padding: 90px 0 40px 0;
+  color: #e6e1da; /* Texte clair cassé pour le confort visuel */
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* --- Bloc Supérieur --- */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 80px;
+  margin-bottom: 60px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ffffff; /* Blanc pur pour faire ressortir la marque */
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: #a39e96;
+  font-style: italic;
+}
+
+/* Grille de liens */
+.footer-links-grid {
+  display: flex;
+  gap: 100px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-column h4 {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.footer-column a,
+.footer-address {
+  font-size: 0.95rem;
+  color: #b5b0a7;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #ffffff; /* Devient blanc pur au survol */
+}
+
+/* --- Séparateur --- */
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin-bottom: 35px;
+}
+
+/* --- Bloc Inférieur --- */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: #8a857d;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 30px;
+}
+
+.social-link {
+  font-size: 0.85rem;
+  color: #b5b0a7;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.social-link:hover {
+  color: #ffffff;
+}
+
+/* ====================================================
+   RESPONSIVE FOOTER
+======================================================= */
+@media (max-width: 1024px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .footer-links-grid {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 50px;
+  }
+
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .main-footer {
+    padding: 60px 0 30px 0;
+  }
+}
+
+/* ==========================================================================
+   CENTRALISATION DU RESPONSIVE DESIGN (TABLETTES & MOBILES)
+   ========================================================================== */
+
+/* ----------------------------------------------------
+   1. TABLETTES & ÉCRANS INTERMÉDIAIRES (max-width: 1024px)
+   ------------------------------------------------------- */
+@media (max-width: 1024px) {
+  /* Typographie Générale */
+  .section-title {
+    font-size: 2.6rem;
+    margin-bottom: 40px;
+  }
+  .about-main-title {
+    font-size: 2.4rem;
+  }
+
+  /* Header & Navigation */
+  .header-container {
+    padding: 20px;
+  }
+  .brand-logo {
+    font-size: 1.8rem;
+  }
+  .nav-menu {
+    gap: 20px;
+  }
+
+  /* Section Hero */
+  .hero-container {
+    grid-template-columns: 1fr; /* Passage sur une seule colonne */
+    gap: 50px;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .hero-content {
+    align-items: center;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero-text {
+    max-width: 100%;
+  }
+  .hero-visual {
+    height: 500px;
+    border-left: none;
+    padding-left: 0;
+  }
+  .bg-lines {
+    left: 0;
+  }
+
+  /* Section Origine & Histoire */
+  .origine-section {
+    padding: 80px 0;
+  }
+  .origine-container {
+    padding: 0 20px;
+  }
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .story-img {
+    height: 450px;
+  }
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .card-number {
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+  }
+
+  /* Section Nos Produits */
+  .products-container {
+    padding: 0 20px;
+  }
+  .products-grid {
+    grid-template-columns: 1fr; /* Une seule colonne par produit */
+    gap: 40px;
+  }
+  .product-image-container {
+    height: 420px;
+  }
+
+  /* Effet Texte Défilant (Marquee) */
+  .marquee-container {
+    padding: 35px 0;
+  }
+  .marquee-content span {
+    font-size: 3.2rem;
+    letter-spacing: -1px;
+  }
+
+  /* Section À Propos */
+  .about-container {
+    padding: 0 20px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+  .about-card {
+    padding: 35px;
+  }
+  .opportunity-block {
+    padding: 45px 30px;
+    margin-bottom: 70px;
+  }
+  .opportunity-title {
+    font-size: 1.8rem;
+  }
+  .manifesto-statement {
+    font-size: 1.5rem;
+  }
+
+  /* Footer */
+  .footer-container {
+    padding: 0 20px;
+  }
+  .footer-top {
+    flex-direction: column;
+    gap: 50px;
+  }
+  .footer-links-grid {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 25px;
+  }
+  .main-footer {
+    padding: 60px 0 30px 0;
+  }
+}
+
+/* ----------------------------------------------------
+   2. TABLETTES VERTICALES (max-width: 768px)
+   ------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Adaptation de la Navigation (Option simplifiée sans menu burger) */
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  .nav-menu {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ajustements Hero & Visuels */
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-visual {
+    height: 400px;
+  }
+  .story-img {
+    height: 350px;
+  }
+
+  /* Ajustements des blocs textuels */
+  .opportunity-title {
+    font-size: 1.5rem;
+  }
+  .card-texthighlight {
+    font-size: 1.2rem;
+  }
+  .manifesto-statement {
+    font-size: 1.3rem;
+  }
+
+  /* Grille du Footer */
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+/* ----------------------------------------------------
+   3. SMARTPHONES (max-width: 480px)
+   ------------------------------------------------------- */
+@media (max-width: 480px) {
+  /* Titres très compacts pour éviter les coupures de mots */
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .about-main-title {
+    font-size: 1.8rem;
+  }
+
+  /* Espacements réduits pour petits écrans */
+  .hero-container,
+  .origine-section,
+  .products-section,
+  .about-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  /* Cartes et Éléments */
+  .value-card,
+  .about-card,
+  .opportunity-block {
+    padding: 25px 20px;
+  }
+  .product-image-container {
+    height: 320px;
+  }
+  .card-number {
+    font-size: 3.2rem;
+  }
+
+  /* Marquee plus petit */
+  .marquee-content span {
+    font-size: 2.2rem;
+  }
+  .marquee-container {
+    padding: 20px 0;
+  }
+
+  /* Footer en une seule colonne propre */
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-logo {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==========================================================================
+   ENTIÈREMENT RÉACTIF : INTÉGRATION SPLINE (MOBILE & TABLETTE)
+   ========================================================================== */
+
+/* 1. TABLETTES & ÉCRANS INTERMÉDIAIRES (max-width: 1024px) */
+@media (max-width: 1024px) {
+  /* Le conteneur visuel s'adapte en hauteur pour les tablettes */
+  .hero-visual {
+    height: 980px; /* Ajustement de la hauteur pour les tablettes */
+    border-left: none; /* Suppression de la ligne de bordure sur mobile */
+    padding-left: 0;
+    margin-top: 40px; /* Ajout d'un espacement au-dessus */
+  }
+
+  /* Le wrapper occupe tout l'espace disponible */
+  .spline-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* 2. TABLETTES VERTICALES & GRANDS TÉLÉPHONES (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Hauteur plus compacte pour les écrans verticaux */
+  .hero-visual {
+    height: 500px;
+  }
+}
+
+/* 3. SMARTPHONES & PETITS ÉCRANS (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Hauteur optimisée pour le format portrait d'un téléphone */
+  .hero-visual {
+    height: 450px; /* C'est la hauteur parfaite pour ne pas trop masquer le texte */
+    padding: 0 10px; /* Petite marge latérale de confort */
+  }
+
+  /* On s'assure que le spline occupe 100% de la largeur */
+  spline-viewer {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* La grille parent doit aussi s'assurer de passer en une seule colonne */
+  .hero-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====================================================
+   1. AJUSTEMENT POUR LA VERSION DESKTOP (ORDINATEUR)
+   A s'assurer de mettre en dehors de la media query
+======================================================= */
+.burger-menu {
+  display: none; /* Caché par défaut sur grand écran */
+}
+
+/* ====================================================
+   2. RESPONSIVE HEADER : SIDEBAR STYLE (TABLETTE & MOBILE)
+======================================================= */
+@media (max-width: 1024px) {
+  /* Structure du Header : Alignement strict aux extrémités */
+  .header-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 20px 30px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* On affiche et force le bouton burger tout à droite */
+  .burger-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    width: 28px !important;
+    height: 16px !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    z-index: 1010 !important; /* Reste au-dessus de la sidebar */
+  }
+
+  .burger-menu .bar {
+    width: 100% !important;
+    height: 2px !important;
+    background-color: #000000 !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  /* ASTUCE : On cache complètement le bloc de droite sur mobile */
+  .nav-menu.nav-right {
+    display: none !important;
+  }
+
+  /* Le bloc de gauche devient NOTRE SEULE ET UNIQUE SIDEBAR BIEN GIVRÉE */
+  .nav-menu.nav-left {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important; /* Totalement masqué à droite par défaut */
+    width: 85% !important;
+    max-width: 340px !important;
+    height: 100vh !important;
+
+    /* 1. EFFET GIVRÉ (GLASSMORPHISM) */
+    /* Fond beige semi-transparent (0.45) pour laisser passer la lumière */
+    background-color: rgba(244, 241, 234, 0.45) !important;
+    /* Flou d'arrière-plan */
+    backdrop-filter: blur(15px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(160%) !important; /* Compatibilité Safari */
+
+    /* 2. FINITIONS STYLE VERRE LUXE */
+    /* Bordure gauche fine et blanche très subtile pour simuler le reflet du verre */
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+    /* Ombre douce pour décoller la sidebar du fond */
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.03) !important;
+
+    /* Layout vertical propre */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+    padding: 120px 40px 40px 40px !important;
+    box-sizing: border-box !important;
+
+    transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    z-index: 1005 !important;
+  }
+
+  /* ÉTAT ACTIF : La sidebar glisse sur l'écran */
+  .nav-menu.nav-left.active {
+    right: 0 !important;
+  }
+
+  /* Style des options du menu (Liens) */
+  .nav-link {
+    font-size: 1.3rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px !important;
+    color: #000000 !important;
+    text-decoration: none !important;
+    width: 100% !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04) !important;
+    text-align: left !important;
+    display: block !important;
+  }
+
+  /* Animation des barres en croix (X) */
+  .burger-menu.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg) !important;
+  }
+
+  .burger-menu.active .bar:nth-child(2) {
+    opacity: 0 !important;
+  }
+
+  .burger-menu.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg) !important;
+  }
+}
+/* <--- L'accolade de fermeture magique qui manquait ! */
+
+/* Cache les liens doublés lorsque le site est affiché sur PC */
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Supprime toutes les contraintes de hauteur */
+  spline-viewer, 
+  .hero-spline-container {
+    height: auto !important; 
+    max-height: none !important;
+  }
+}
